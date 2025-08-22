@@ -1,0 +1,23 @@
+server:
+  port: 7888
+spring:
+  application:
+    name: apollo-cloud-gateway
+  cloud:
+    gateway:
+      httpclient:
+        pool:
+          maxIdleTime: 10000 #根据需要调整
+eureka:
+  instance:
+    instance-id: ${spring.application.name}-service  #注册中心显示出来的微服务名称
+
+app:
+  id: apollo-gateway
+apollo:
+  meta: http://192.168.43.131:8080
+  bootstrap:
+    enabled: true
+    eagerLoad:
+      enabled: true
+    namespaces: application, APOLLO-CLOUD-CHAT.eureka.yml, gateway-url.yml

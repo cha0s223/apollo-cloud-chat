@@ -1,0 +1,38 @@
+ext {
+    version=[
+            "springBootVersion": "3.4.3",
+            "fastjson2Version": "2.0.56",
+            "lombokVersion": "1.18.36",
+            "slf4jVersion": "2.0.17",
+            "mysqlVersion": "9.2.0",
+            "rabbitMQVersion": "3.4.3",
+            "apolloVersion": "2.4.0",
+            "mybatisFlexVersion": "1.10.8",
+            "HikariCPVersion": "6.2.1",
+            "JWTVersion": "4.5.0",
+            "hutoolVersion": "5.8.36",
+            "eurekaClientVersion": "4.2.0",
+            "springcloudVersion": "2024.0.0"
+    ]
+    dependencies = [
+            "fastjson2"                                 : "com.alibaba.fastjson2:fastjson2:${version.fastjson2Version}",
+            "lombok"                                    : "org.projectlombok:lombok:${version.lombokVersion}",
+            "mybatis-flex-spring-boot3-starter"         : "com.mybatis-flex:mybatis-flex-spring-boot3-starter:${version.mybatisFlexVersion}",
+            "mybatis-flex-codegen"                      : "com.mybatis-flex:mybatis-flex-codegen:${version.mybatisFlexVersion}",
+            "mybatis-flex-processor"                    : "com.mybatis-flex:mybatis-flex-processor:${version.mybatisFlexVersion}",
+            "java-jwt"                                  : "com.auth0:java-jwt:${version.JWTVersion}",
+            "mysql-connector-j"                         : "mysql:mysql-connector-java:${version.mysqlVersion}",
+            "slf4j-api"                                 : "org.slf4j:slf4j-api:${version.slf4jVersion}",
+            "hutool-all"                                : "cn.hutool:hutool-all:${version.hutoolVersion}",
+            "spring-boot-starter-amqp"                  : "org.springframework.boot:spring-boot-starter-amqp:${version.rabbitMQVersion}",
+            "apollo-client"                             : "com.ctrip.framework.apollo:apollo-client:${version.apolloVersion}",
+            "HikariCP"                                  : "com.zaxxer:HikariCP:${version.HikariCPVersion}",
+            "spring-cloud-starter-netflix-eureka-client": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client:${version.eurekaClientVersion}",
+            "spring-cloud-starter-netflix-eureka-server": "org.springframework.cloud:spring-cloud-starter-netflix-eureka-server:${version.eurekaClientVersion}",
+            "spring-cloud-dependencies"                 : "org.springframework.cloud:spring-cloud-dependencies:${version.springcloudVersion}",
+            "spring-boot-starter-websocket"             : "org.springframework.boot:spring-boot-starter-websocket:${version.springBootVersion}",
+            "spring-cloud-starter-gateway"              : "org.springframework.cloud:spring-cloud-starter-gateway:${version.eurekaClientVersion}",
+            "spring-cloud-gateway-server"               : "org.springframework.cloud:spring-cloud-gateway-server:${version.eurekaClientVersion}",
+            "spring-boot-starter-data-redis"            : "org.springframework.boot:spring-boot-starter-data-redis:${version.springBootVersion}"
+    ]
+}

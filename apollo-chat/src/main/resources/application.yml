@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: apollo-cloud-chat
+  rabbitmq:
+    port: 5672
+    host: 192.168.43.131
+    username: admin
+    password: admin
+    #这个配置是保证提供者确保消息推送到交换机中，不管成不成功，都会回调
+    publisher-confirm-type: correlated
+    #保证交换机能把消息推送到队列中
+    publisher-returns: true
+    virtual-host: /
+  data:
+    redis:
+      password: 666666
+      cluster:
+        nodes: 192.168.43.131:6381,192.168.43.131:6382,192.168.43.131:6383,192.168.43.131:6384,192.168.43.131:6385,192.168.43.131:6386
+        max-redirects: 5
+      lettuce:
+        pool:
+          # 连接池最大连接数默认值为8
+          max-active: 1000
+          # 连接池最大阻塞时间（使用负值表示没有限制）默认值为-1
+          max-wait: -1
+          # 连接池中最大空闲连接数默认值为8
+          max-idle: 10
+          # 连接池中的最小空闲连接数，默认值为0
+          min-idle: 10
+
+eureka:
+  instance:
+    instance-id: ${spring.application.name}-service  #注册中心显示出来的微服务名称
+server:
+  port: 8003
+
+app:
+  id: apollo-chat
+apollo:
+  meta: http://192.168.43.131:8080
+  bootstrap:
+    enabled: true
+    eagerLoad:
+      enabled: true
+    namespaces: application, APOLLO-CLOUD-CHAT.eureka.yml, database-conn.yml,upload-file.yml
+

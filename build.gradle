@@ -1,0 +1,78 @@
+plugins {
+    id 'org.springframework.boot' version "3.4.3"
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+apply from: "config.gradle"
+
+allprojects {
+    group = 'com.apollo.cloud'
+    version = '1.0-SNAPSHOT'
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'io.spring.dependency-management'
+    repositories {
+        mavenLocal()
+        maven { url 'https://maven.aliyun.com/nexus/content/groups/public' }
+        maven { url 'https://maven.aliyun.com/nexus/content/repositories/google' }
+        maven { url 'https://maven.aliyun.com/nexus/content/repositories/jcenter' }
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+    // 指定JDK版本
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+
+    // 指定编码格式
+    [compileJava, compileTestJava, javadoc]*.options*.encoding = 'UTF-8'
+    // dependencyManagement版本统一管理，类似于父maven的dependencyManagement
+
+    dependencyManagement {
+        dependencies {
+            for(depJar in rootProject.ext.dependencies){
+                dependency depJar.value
+            }
+
+        }
+    }
+    // 子项目依赖，类似于在父maven的dependencies
+    dependencies {
+        //lombok
+        annotationProcessor 'org.projectlombok:lombok'
+        compileOnly 'org.projectlombok:lombok'
+        testAnnotationProcessor 'org.projectlombok:lombok'
+        testCompileOnly 'org.projectlombok:lombok'
+        implementation "com.alibaba.fastjson2:fastjson2"
+        implementation 'org.springframework.boot:spring-boot-starter-web'
+        implementation 'org.springframework.boot:spring-boot-starter-log4j2'
+        implementation 'org.springframework.boot:spring-boot-starter-validation'
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+//        compile (rootProject.ext.dependencies["mybatis-flex-spring-boot3-starter"]){
+//            exclude group: 'com.mybatis-flex', module: 'mybatis-plus-generator'
+//        }
+        // 如果当前子项目不是 apollo-api，则添加对 apollo-api 模块的依赖
+        if (project.name != 'apollo-api') {
+            implementation project(":apollo-api")
+        }
+    }
+    configurations {
+        //移除spring boot 默认logger依赖
+        all*.exclude module: 'spring-boot-starter-logging'
+    }
+}
+
+
+//dependencies {
+//    implementation project(":apollo-api")
+//}
+//dependencies {
+//    testImplementation platform('org.junit:junit-bom:5.10.0')
+//    testImplementation 'org.junit.jupiter:junit-jupiter'
+//
+//}
+//
+//test {
+//    useJUnitPlatform()
+//}

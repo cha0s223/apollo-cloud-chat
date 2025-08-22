@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.apollo.cloud'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(":apollo-api")
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation ('org.springframework.cloud:spring-cloud-starter-gateway')
+    implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
+    implementation 'com.ctrip.framework.apollo:apollo-client'
+    implementation 'com.auth0:java-jwt'
+    configurations {
+        configureEach {
+            exclude (group: 'org.springframework.boot', module: 'spring-boot-starter-web')
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}

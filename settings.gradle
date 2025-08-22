@@ -1,0 +1,8 @@
+rootProject.name = 'apollo-cloudchat'
+include 'apollo-auth'
+include 'apollo-api'
+include 'apollo-user'
+include 'apollo-eureka-server'
+include 'apollo-gateway'
+include 'apollo-chat'
+

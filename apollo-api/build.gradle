@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+}
+
+//group = 'com.apollo.cloud'
+//version = '1.0-SNAPSHOT'
+
+jar.enabled=true
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+//    testImplementation platform('org.junit:junit-bom:5.10.0')
+//    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    implementation 'org.projectlombok:lombok'
+    implementation 'cn.hutool:hutool-all'
+//    implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
+//    implementation 'com.ctrip.framework.apollo:apollo-client'
+    implementation 'com.auth0:java-jwt'
+//    implementation 'org.springframework.cloud:spring-cloud-gateway-server'
+//    implementation 'org.springframework.cloud:spring-cloud-starter'
+
+}
+task prepareKotlinBuildScriptModel {
+
+}
+
+
+dependencyManagement {
+    imports {
+        mavenBom("org.springframework.cloud:spring-cloud-dependencies:2024.0.0")
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+

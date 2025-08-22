@@ -1,0 +1,21 @@
+server:
+  port: 8001
+spring:
+  application:
+    name: apollo-cloud-auth
+
+
+
+app:
+  id: apollo-auth
+apollo:
+  meta: http://192.168.43.131:8080
+  bootstrap:
+    enabled: true
+    eagerLoad:
+      enabled: true
+    namespaces: application, APOLLO-CLOUD-CHAT.eureka.yml, database-conn.yml
+eureka:
+  instance:
+   instance-id: ${spring.application.name}-service  #注册中心显示出来的微服务名称
+
